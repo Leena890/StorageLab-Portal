@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage Lab Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #121212; color: #ffffff; font-family: 'Segoe UI', sans-serif; }
+        .navbar { background-color: #1a1a1a; border-bottom: 1px solid #333; }
+        .card { background-color: #1e1e1e; border: 1px solid #333; color: white; margin-bottom: 20px; transition: 0.3s; }
+        .card:hover { border-color: #007bff; transform: translateY(-5px); }
+        .btn-primary { background-color: #007bff; border: none; font-weight: 600; }
+        .text-muted { color: #b3b3b3 !important; }
+        /* Style for the Success Message */
+        .alert-success { background-color: #198754; color: white; border: none; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark px-4 py-3">
+    <span class="navbar-brand mb-0 h1">StorageLab Portal</span>
+    <a href="{% url 'booking_list' %}" class="btn btn-outline-info btn-sm me-2">View History</a>
+    <a href="{% url 'welcome' %}" class="btn btn-outline-light btn-sm">Logout</a>
+</nav>
+
+<div class="container mt-5">
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <strong>{{ message }}</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <h2 class="mb-4">Available Lab Infrastructure</h2>
+    
+    <div class="row">
+        {% for service in services %}
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ service.name }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ service.platform }}</h6>
+                    <p class="card-text">{{ service.description }}</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                        <span class="badge bg-secondary">{{ service.price }} Credits</span>
+                        <a href="{% url 'book_appointment' service.id %}" class="btn btn-primary">Provision Lab</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -25,7 +25,8 @@ SECRET_KEY = 'django-insecure-hp3v26^ad*j1=im6ux4o2t(ur0yn4=+z14&%wt1zz^o#878n0t
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# This tells Django to trust traffic from your local machine AND your AWS Cloud environment
+ALLOWED_HOSTS = ['.compute.amazonaws.com', '127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -50,7 +51,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'salon_mgmt.urls'
+ROOT_URLCONF = 'Storagelab_portal.urls'
 
 TEMPLATES = [
     {
@@ -68,7 +69,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'salon_mgmt.wsgi.application'
+WSGI_APPLICATION = 'Storagelab_portal.wsgi.application'
 
 
 # Database

@@ -1,18 +1,35 @@
 from django.db import models
 
-class Appointment(models.Model):
-    customer_name = models.CharField(max_length=100)
-    service_type = models.CharField(max_length=50)
-    appointment_date = models.DateTimeField()
+# Define your Enterprise Storage Platforms
+PLATFORM_CHOICES = [
+    ('NetApp', 'NetApp ONTAP'),
+    ('DellEMC', 'Dell EMC PowerStore'),
+    ('Pure', 'Pure Storage FlashArray'),
+    ('HPE', 'HPE Nimble/Alletra'),
+    ('IBM', 'IBM FlashSystem'),
+]
 
-    def __str__(self):
-        return f"{self.customer_name} - {self.service_type}"
-    
 class Service(models.Model):
-    name = models.CharField(max_length=100)
-    description = models.TextField()
-    price = models.DecimalField(max_digits=6, decimal_places=2)
-    duration_minutes = models.IntegerField(default=30)
+    name = models.CharField(max_length=100, verbose_name="Storage Lab Name")
+    platform = models.CharField(
+        max_length=20, 
+        choices=PLATFORM_CHOICES, 
+        default='NetApp', 
+        verbose_name="Storage Platform"
+    )
+    description = models.TextField(verbose_name="Lab Configuration Details")
+    price = models.DecimalField(max_digits=6, decimal_places=2, verbose_name="Credit Cost")
+    duration = models.IntegerField(help_text="Duration in minutes", verbose_name="Lab Time")
 
     def __str__(self):
-        return self.name
+        return f"{self.name} ({self.platform})"
+
+class Appointment(models.Model):
+    service = models.ForeignKey(Service, on_delete=models.CASCADE)
+    admin_name = models.CharField(max_length=100, verbose_name="Admin Name")
+    admin_email = models.EmailField(verbose_name="Admin Email")
+    date = models.DateField()
+    time = models.TimeField()
+
+    def __str__(self):
+        return f"{self.admin_name} - {self.service.name} on {self.date}"
