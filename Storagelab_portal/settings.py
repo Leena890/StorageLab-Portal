@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-hp3v26^ad*j1=im6ux4o2t(ur0yn4=+z14&%wt1zz^o#878n0t
 DEBUG = True
 
 # This tells Django to trust traffic from your local machine AND your AWS Cloud environment
-ALLOWED_HOSTS = ['.compute.amazonaws.com', '127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
