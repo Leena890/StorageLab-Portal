@@ -98,6 +98,10 @@ def edit_booking(request, booking_id):
 def delete_booking(request, booking_id):
     """Removes a lab instance from the database (CRUD: Delete)."""
     booking = get_object_or_404(Appointment, id=booking_id)
+    # THE SECURITY CHECK:
+    if booking.user != request.user:
+        messages.error(request, "You are not authorized to delete this booking.")
+        return redirect('view_bookings')
     booking.delete()
     messages.warning(request, "Lab instance has been decommissioned.")
     return redirect('booking_list')
