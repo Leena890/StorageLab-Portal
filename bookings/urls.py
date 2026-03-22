@@ -2,14 +2,20 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    # 1. Welcome Page (The Root)
     path('', views.welcome, name='welcome'),
+
+    # 2. Authentication (The missing pieces)
+    path('signup/', views.signup_view, name='signup'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
+
+    # 3. Dashboard and Bookings
     path('dashboard/', views.home, name='home'),
     path('bookings/', views.booking_list, name='booking_list'),
     
-    # ADD THIS LINE to fix the error in home.html
+    # 4. Booking Actions (Create, Edit, Delete)
     path('book/<int:service_id>/', views.book_appointment, name='book_appointment'),
-    
-    # Your existing Update and Delete paths
     path('edit/<int:booking_id>/', views.edit_booking, name='edit_booking'),
     path('delete/<int:booking_id>/', views.delete_booking, name='delete_booking'),
 ]
