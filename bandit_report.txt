@@ -1,31 +1,22 @@
-Run started:2026-03-22 03:02:59.797397
+Run started:2026-03-22 03:12:26.896375
 
 Test results:
->> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'django-insecure-hp3v26^ad*j1=im6ux4o2t(ur0yn4=+z14&%wt1zz^o#878n0t'
-   Severity: Low   Confidence: Medium
-   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
-   More Info: https://bandit.readthedocs.io/en/1.7.5/plugins/b105_hardcoded_password_string.html
-   Location: .\Storagelab_portal\settings.py:23:13
-22	# SECURITY WARNING: keep the secret key used in production secret!
-23	SECRET_KEY = 'django-insecure-hp3v26^ad*j1=im6ux4o2t(ur0yn4=+z14&%wt1zz^o#878n0t'
-24	
-
---------------------------------------------------
+	No issues identified.
 
 Code scanned:
-	Total lines of code: 369
+	Total lines of code: 370
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
 Run metrics:
 	Total issues (by severity):
 		Undefined: 0
-		Low: 1
+		Low: 0
 		Medium: 0
 		High: 0
 	Total issues (by confidence):
 		Undefined: 0
 		Low: 0
-		Medium: 1
+		Medium: 0
 		High: 0
 Files skipped (0):
