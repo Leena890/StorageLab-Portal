@@ -67,7 +67,6 @@ def book_appointment(request, service_id):
             messages.error(request, "Validation Failed: All fields are required.")
         else:
             Appointment.objects.create(
-                user=request.user,
                 service=service,
                 admin_name=admin_name,
                 admin_email=admin_email,
