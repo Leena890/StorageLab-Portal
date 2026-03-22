@@ -1,5 +1,4 @@
 from django.db import models
-from django.contrib.auth.models import User
 
 PLATFORM_CHOICES = [
     ('NetApp', 'NetApp ONTAP'),
@@ -20,7 +19,6 @@ class Service(models.Model):
         return f"{self.name} ({self.platform})"
 
 class Appointment(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)  # ← ADD THIS
     service = models.ForeignKey(Service, on_delete=models.CASCADE)
     admin_name = models.CharField(max_length=100, verbose_name="Admin Name")
     admin_email = models.EmailField(verbose_name="Admin Email")
