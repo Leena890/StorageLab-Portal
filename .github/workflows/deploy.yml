@@ -29,11 +29,6 @@ jobs:
 
       - name: Deploy to Elastic Beanstalk
         run: |
-          # 1. Force convert any Windows UTF-16 files to standard UTF-8
-          find . -type f -not -path '*/.*' -exec sed -i '1s/^\xef\xbb\xbf//' {} +
-
-          # 2. Re-initialize and Deploy
-          rm -rf .elasticbeanstalk
           eb init StorageLab-Portal --platform python-3.9 --region us-east-1
           eb deploy StorageLab-Portal-env
         env:
