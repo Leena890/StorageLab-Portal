@@ -28,7 +28,9 @@ jobs:
           bandit -r . --exclude ./env,./migrations,./bookings/test_logic.py -f txt
 
       - name: Deploy to Elastic Beanstalk
-        run: eb deploy StorageLab-Portal-env
+        run: |
+          eb init StorageLab-Portal --platform python-3.9 --region us-east-1
+          eb deploy StorageLab-Portal-env
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
