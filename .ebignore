@@ -1,0 +1,38 @@
+# Virtual Environment
+env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+
+# Database files
+*.db
+*.sqlite3
+
+# Node / Frontend build
+node_modules/
+build/
+dist/
+
+# Git
+.git/
+
+# Environment & secrets
+.env
+.env.*
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs & reports
+django_debug.log
+bandit_report.html
+bandit_report.txt
