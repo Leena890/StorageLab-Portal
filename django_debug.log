@@ -1,0 +1,85 @@
+ERROR 2026-03-22 22:23:33,253 log Internal Server Error: /edit/10/
+Traceback (most recent call last):
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\core\handlers\exception.py", line 47, in inner
+    response = get_response(request)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\core\handlers\base.py", line 181, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\contrib\auth\decorators.py", line 21, in _wrapped_view
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\leena\OneDrive\Desktop\Cloud devsecops\Storagelab Project\bookings\views.py", line 91, in edit_booking
+    if booking.user != request.user:
+AttributeError: 'Appointment' object has no attribute 'user'
+ERROR 2026-03-22 22:23:33,253 basehttp "GET /edit/10/ HTTP/1.1" 500 75793
+ERROR 2026-03-22 22:23:40,466 log Internal Server Error: /delete/10/
+Traceback (most recent call last):
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\core\handlers\exception.py", line 47, in inner
+    response = get_response(request)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\core\handlers\base.py", line 181, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\contrib\auth\decorators.py", line 21, in _wrapped_view
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\leena\OneDrive\Desktop\Cloud devsecops\Storagelab Project\bookings\views.py", line 117, in delete_booking
+    if booking.user != request.user:
+AttributeError: 'Appointment' object has no attribute 'user'
+ERROR 2026-03-22 22:23:40,468 basehttp "GET /delete/10/ HTTP/1.1" 500 75728
+ERROR 2026-03-22 22:23:53,668 log Internal Server Error: /delete/6/
+Traceback (most recent call last):
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\core\handlers\exception.py", line 47, in inner
+    response = get_response(request)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\core\handlers\base.py", line 181, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\contrib\auth\decorators.py", line 21, in _wrapped_view
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\leena\OneDrive\Desktop\Cloud devsecops\Storagelab Project\bookings\views.py", line 117, in delete_booking
+    if booking.user != request.user:
+AttributeError: 'Appointment' object has no attribute 'user'
+ERROR 2026-03-22 22:23:53,668 basehttp "GET /delete/6/ HTTP/1.1" 500 75713
+ERROR 2026-03-28 15:07:43,189 log Internal Server Error: /book/1/
+Traceback (most recent call last):
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\core\handlers\exception.py", line 47, in inner
+    response = get_response(request)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\core\handlers\base.py", line 181, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\contrib\auth\decorators.py", line 21, in _wrapped_view
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\leena\OneDrive\Desktop\Cloud devsecops\Storagelab Project\bookings\views.py", line 75, in book_appointment
+    if form.is_valid():
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\forms\forms.py", line 175, in is_valid
+    return self.is_bound and not self.errors
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\forms\forms.py", line 170, in errors
+    self.full_clean()
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\forms\forms.py", line 374, in full_clean
+    self._post_clean()
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\forms\models.py", line 413, in _post_clean
+    self.instance.full_clean(exclude=exclude, validate_unique=False)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\db\models\base.py", line 1236, in full_clean
+    self.clean()
+  File "C:\Users\leena\OneDrive\Desktop\Cloud devsecops\Storagelab Project\bookings\models.py", line 46, in clean
+    service=self.service,
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\db\models\fields\related_descriptors.py", line 198, in __get__
+    "%s has no %s." % (self.field.model.__name__, self.field.name)
+bookings.models.Appointment.service.RelatedObjectDoesNotExist: Appointment has no service.
+ERROR 2026-03-28 15:07:43,206 basehttp "POST /book/1/ HTTP/1.1" 500 104510
+ERROR 2026-03-28 15:11:39,504 log Internal Server Error: /book/1/
+Traceback (most recent call last):
+  File "C:\Users\leena\OneDrive\Desktop\Cloud devsecops\Storagelab Project\bookings\views.py", line 82, in book_appointment
+    appointment.save()
+  File "C:\Users\leena\OneDrive\Desktop\Cloud devsecops\Storagelab Project\bookings\models.py", line 63, in save
+    self.full_clean()
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\db\models\base.py", line 1251, in full_clean
+    raise ValidationError(errors)
+django.core.exceptions.ValidationError: {'__all__': ['Conflict Detected: The slot for Netapp Lab on 2026-03-29 at 23:00:00 is already taken. Please book some other slot.']}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\core\handlers\exception.py", line 47, in inner
+    response = get_response(request)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\core\handlers\base.py", line 181, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\leena\AppData\Local\Programs\Python\Python37\lib\site-packages\django\contrib\auth\decorators.py", line 21, in _wrapped_view
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\leena\OneDrive\Desktop\Cloud devsecops\Storagelab Project\bookings\views.py", line 88, in book_appointment
+    form.add_error(None, e.message)
+AttributeError: 'ValidationError' object has no attribute 'message'
+ERROR 2026-03-28 15:11:39,509 basehttp "POST /book/1/ HTTP/1.1" 500 90216

@@ -10,12 +10,14 @@
         .form-container { background-color: #1e1e1e; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 500px; border: 1px solid #333; }
         h2 { color: #007bff; font-weight: 700; margin-bottom: 20px; }
         .form-label { color: #b3b3b3; font-weight: 500; }
+        /* This styles the Django form inputs to match your theme */
         .form-control { background-color: #252525; border: 1px solid #444; color: white; }
         .form-control:focus { background-color: #2a2a2a; color: white; border-color: #007bff; box-shadow: none; }
         .btn-provision { background-color: #007bff; border: none; font-weight: 600; padding: 12px; margin-top: 20px; }
         .btn-provision:hover { background-color: #0056b3; }
         .back-link { display: block; text-align: center; margin-top: 15px; color: #888; text-decoration: none; font-size: 0.9rem; }
         .back-link:hover { color: #ffffff; }
+        .error-text { color: #ff4d4d; font-size: 0.85rem; margin-top: 5px; }
     </style>
 </head>
 <body>
@@ -26,26 +28,41 @@
 
     <form method="POST">
         {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
         <div class="mb-3">
             <label class="form-label">Administrator Name</label>
-            <input type="text" name="admin_name" class="form-control" required placeholder="Enter your full name">
+            {{ form.admin_name }}
+            <div class="error-text">{{ form.admin_name.errors }}</div>
         </div>
+
         <div class="mb-3">
             <label class="form-label">Administrator Email</label>
-            <input type="email" name="admin_email" class="form-control" required placeholder="name@college.ie">
+            {{ form.admin_email }}
+            <div class="error-text">{{ form.admin_email.errors }}</div>
         </div>
+
         <div class="row">
             <div class="col-md-6 mb-3">
                 <label class="form-label">Provision Date</label>
-                <input type="date" name="date" class="form-control" required>
+                {{ form.date }}
+                <div class="error-text">{{ form.date.errors }}</div>
             </div>
             <div class="col-md-6 mb-3">
                 <label class="form-label">Start Time</label>
-                <input type="time" name="time" class="form-control" required>
+                {{ form.time }}
+                <div class="error-text">{{ form.time.errors }}</div>
             </div>
         </div>
+
         <button type="submit" class="btn btn-primary w-100 btn-provision">CONFIRM PROVISIONING</button>
     </form>
+
     <a href="{% url 'home' %}" class="back-link">← Cancel and Exit</a>
 </div>
 
