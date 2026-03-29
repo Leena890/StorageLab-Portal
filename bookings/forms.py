@@ -62,4 +62,3 @@ class AppointmentForm(forms.ModelForm):
                 raise forms.ValidationError(error_msg)
 
         return cleaned_data
-
