@@ -16,10 +16,11 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # Reads "True" or "False" from .env; defaults to False for security
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ALLOWED_HOSTS = [
+ALLOWED_HOSTS = [
     'storagelab-portal-env.eba-8fdvxjsb.us-east-1.elasticbeanstalk.com',
     'localhost',
     '127.0.0.1',
+    '.elasticbeanstalk.com', # Adding this makes it more robust for AWS
 ]
 
 # Application definition
