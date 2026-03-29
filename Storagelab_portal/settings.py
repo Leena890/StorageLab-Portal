@@ -16,7 +16,11 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # Reads "True" or "False" from .env; defaults to False for security
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['*'] # We will restrict this to your AWS domain later
+ALLOWED_HOSTS = ALLOWED_HOSTS = [
+    'storagelab-portal-env.eba-8fdvxjsb.us-east-1.elasticbeanstalk.com',
+    'localhost',
+    '127.0.0.1',
+]
 
 # Application definition
 INSTALLED_APPS = [
@@ -99,9 +103,9 @@ LOGIN_URL = '/login/'
 # Only active when DEBUG is False (on AWS)
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-    SECURE_SSL_REDIRECT = True
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = False
+    SESSION_COOKIE_SECURE = False
+    CSRF_COOKIE_SECURE = False
 
 # --- POINT 7: OBSERVABILITY (LOGGING) ---
 # Captures errors in a file when DEBUG is False
