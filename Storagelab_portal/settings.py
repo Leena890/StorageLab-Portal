@@ -68,7 +68,7 @@ WSGI_APPLICATION = 'Storagelab_portal.wsgi.application'
 # Automatically switches to RDS if DATABASE_URL exists in .env
 DATABASES = {
     'default': dj_database_url.config(
-        default=os.getenv('DATABASE_URL', f"sqlite:///{BASE_DIR}/db.sqlite3")
+        default=os.getenv('DATABASE_URL', f"sqlite:////tmp/db.sqlite3")
     )
 }
 
