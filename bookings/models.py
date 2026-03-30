@@ -27,11 +27,16 @@ class Appointment(models.Model):
         related_name="appointments"
     )
 
+    # --- FIELDS FOR SLOT TIMING ---
     service = models.ForeignKey(Service, on_delete=models.CASCADE)
     admin_name = models.CharField(max_length=100)
     admin_email = models.EmailField()
     date = models.DateField()
+
+    # Main slot time plus start and end for duration
     time = models.TimeField()
+    start_time = models.TimeField(null=True, blank=True)
+    end_time = models.TimeField(null=True, blank=True)
 
     # --- AUDIT TRAIL ---
     created_at = models.DateTimeField(auto_now_add=True)
@@ -41,12 +46,9 @@ class Appointment(models.Model):
         Custom Validation: Ensures no two users can book the same
         Service, Date, and Time combination.
         """
-        # 1. Ensure the service is attached to the form instance
         if not hasattr(self, 'service') or self.service is None:
             return
 
-        # 2. Search for any existing booking that matches this slot
-        # Broken into multiple lines to stay under the 100-character limit
         conflict_exists = Appointment.objects.filter(
             service=self.service,
             date=self.date,
@@ -54,7 +56,6 @@ class Appointment(models.Model):
         ).exclude(pk=self.pk).exists()
 
         if conflict_exists:
-            # Fixed the syntax error here and formatted for Pylint
             error_msg = (
                 f"Conflict Detected: The slot for {self.service.name} "
                 f"on {self.date} at {self.time} is already taken. "

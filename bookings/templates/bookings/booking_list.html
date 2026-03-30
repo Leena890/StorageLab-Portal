@@ -9,11 +9,7 @@
         body { background-color: #f8f9fa; }
         .navbar-dark { background-color: #212529 !important; }
         .navbar-dark .navbar-brand, .navbar-dark .nav-link { color: white !important; }
-
-        /* Adjust padding so fixed navbar doesn't cover content */
         .main-container { padding-top: 90px; padding-bottom: 50px; }
-
-        /* Professional Table Styling */
         .table-custom {
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             background-color: white;
@@ -23,13 +19,17 @@
         }
         .table-custom thead { background-color: #343a40; color: white; }
         .table-custom th, .table-custom td { vertical-align: middle; border-color: #dee2e6; padding: 12px; }
-
-        /* Badge styling for Read-Only state */
         .badge-read-only {
             background-color: #e9ecef;
             color: #6c757d;
             border: 1px solid #dee2e6;
             font-weight: 400;
+        }
+        .badge-time {
+            background-color: #f1f3f5;
+            color: #495057;
+            border: 1px solid #ced4da;
+            font-size: 0.85rem;
         }
     </style>
 </head>
@@ -38,18 +38,14 @@
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container-fluid">
             <a class="navbar-brand fw-bold" href="{% url 'home' %}">StorageLab Portal</a>
-
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse" id="navbarNav">
                 <div class="navbar-nav ms-auto align-items-center">
                     <span class="nav-item nav-link text-light me-3 small">
-                        <i class="bi bi-person-circle me-1"></i>
                         Logged in: <strong>{{ request.user.username }}</strong>
                     </span>
-
                     <a class="nav-link" href="{% url 'home' %}">Dashboard</a>
                     <a class="nav-link active" href="{% url 'booking_list' %}">History</a>
                     <a class="nav-link text-warning fw-bold" href="{% url 'logout' %}">Logout</a>
@@ -63,7 +59,6 @@
             <div id="message-container">
                 {% for message in messages %}
                     <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm border-0 mb-4" role="alert">
-                        <i class="bi bi-shield-check me-2"></i>
                         <strong>Security Notification:</strong> {{ message }}
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
@@ -77,9 +72,7 @@
                 <p class="text-muted mb-0">A comprehensive audit of all historical laboratory infrastructure instances.</p>
             </div>
             <div class="col-md-4 text-end">
-                <a href="{% url 'home' %}" class="btn btn-primary shadow-sm px-4">
-                    + Provision New Lab
-                </a>
+                <a href="{% url 'home' %}" class="btn btn-primary shadow-sm px-4">+ Provision New Lab</a>
             </div>
         </div>
 
@@ -91,7 +84,7 @@
                         <th scope="col">Email Address</th>
                         <th scope="col">Lab Instance</th>
                         <th scope="col">Provision Date</th>
-                        <th scope="col" class="text-center">Actions</th>
+                        <th scope="col">Slot Timing</th> <th scope="col" class="text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="text-dark">
@@ -103,6 +96,15 @@
                             <span class="badge bg-info text-dark fw-normal">{{ appointment.service.name }}</span>
                         </td>
                         <td>{{ appointment.date|date:"M d, Y" }}</td>
+                        <td>
+                            {% if appointment.start_time and appointment.end_time %}
+                                <span class="badge badge-time">
+                                    {{ appointment.start_time|time:"H:i" }} - {{ appointment.end_time|time:"H:i" }}
+                                </span>
+                            {% else %}
+                                <span class="text-muted small">Standard Slot</span>
+                            {% endif %}
+                        </td>
                         <td class="text-center">
                             {% if appointment.user == request.user or request.user.is_superuser %}
                                 <div class="btn-group" role="group">
@@ -116,10 +118,9 @@
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="5" class="text-center py-5">
+                        <td colspan="6" class="text-center py-5">
                             <div class="text-muted">
                                 <p class="mb-0">No laboratories have been provisioned yet.</p>
-                                <small>Click "+ Provision New Lab" to start a new instance.</small>
                             </div>
                         </td>
                     </tr>
@@ -130,19 +131,14 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
-        // Auto-dismiss security notifications after 5 seconds
         document.addEventListener("DOMContentLoaded", function() {
             const alerts = document.querySelectorAll('.alert');
             alerts.forEach(function(alert) {
                 setTimeout(function() {
-                    // Use the Bootstrap Alert API to close the element
                     const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
-                    if (bsAlert) {
-                        bsAlert.close();
-                    }
-                }, 5000); // 5000ms = 5 seconds
+                    if (bsAlert) { bsAlert.close(); }
+                }, 5000);
             });
         });
     </script>

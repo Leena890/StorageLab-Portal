@@ -83,7 +83,7 @@ class TestStorageLabSecurity:
         response = client.get(url)
 
         # Verify the lab still exists (It wasn't deleted)
-        assert Appointment.objects.filter(id=lab.id).exists()
+        assert Appointment.objects.filter(id=lab.id).exists() #nosec
 
         # Verify the user is redirected back with an error (302)
-        assert response.status_code == 302
+        assert response.status_code == 302 #nosec

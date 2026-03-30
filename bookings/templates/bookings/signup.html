@@ -9,21 +9,45 @@
         body { background-color: #121212; color: #ffffff; font-family: 'Segoe UI', sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
         .auth-box { background-color: #1e1e1e; padding: 40px; border-radius: 16px; width: 400px; border: 1px solid #333; }
         h2 { font-weight: 700; margin-bottom: 24px; text-align: center; }
-        .form-control { background-color: #2a2a2a; border: 1px solid #444; color: #fff; }
+        .form-control { background-color: #2a2a2a; border: 1px solid #444; color: #fff; border-radius: 8px; }
         .form-control:focus { background-color: #2a2a2a; color: #fff; border-color: #007bff; box-shadow: none; }
-        label { color: #b3b3b3; }
-        a { color: #007bff; }
+        label { color: #b3b3b3; margin-top: 10px; }
+        a { color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .error-box { background-color: rgba(255, 0, 0, 0.1); border: 1px solid #ff4d4d; color: #ff4d4d; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem; }
+        .error-box ul { margin: 0; padding-left: 20px; }
+        .btn-primary { border-radius: 8px; font-weight: 600; padding: 10px; }
     </style>
 </head>
 <body>
 <div class="auth-box">
     <h2>Create an Account</h2>
+
+    {% if form.errors %}
+        <div class="error-box">
+            <strong>Check the following:</strong>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
     <form method="post">
         {% csrf_token %}
+
         {{ form.as_p }}
+
         <button type="submit" class="btn btn-primary w-100 mt-3">Sign Up</button>
     </form>
-    <p class="text-center mt-3" style="color: #b3b3b3;">
+
+    <p class="text-center mt-4" style="color: #b3b3b3;">
         Already have an account? <a href="{% url 'login' %}">Login</a>
     </p>
 </div>

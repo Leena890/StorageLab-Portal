@@ -66,14 +66,16 @@ TEMPLATES = [
 WSGI_APPLICATION = 'Storagelab_portal.wsgi.application'
 
 # --- POINT 5: DATABASE (RDS vs SQLite) ---
-# --- POINT 5: DATABASE (RDS vs SQLite) ---
 DATABASES = {
     'default': dj_database_url.config(
         default=os.getenv('DATABASE_URL', f"sqlite:///{BASE_DIR}/db.sqlite3"),
         conn_max_age=600,
-        ssl_require=True  # Neon requires SSL to connect
     )
 }
+
+# Only require SSL if we are NOT using the local SQLite database
+if 'sqlite' not in DATABASES['default']['ENGINE']:
+    DATABASES['default']['OPTIONS'] = {'sslmode': 'require'}
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [

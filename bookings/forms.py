@@ -14,7 +14,7 @@ class AppointmentForm(forms.ModelForm):
     class Meta:
         """Metadata to link AppointmentForm to the Appointment model."""
         model = Appointment
-        fields = ['admin_name', 'admin_email', 'date', 'time']
+        fields = ['admin_name', 'admin_email', 'date', 'time', 'start_time', 'end_time']
         widgets = {
             'date': forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
             'time': forms.TimeInput(attrs={'type': 'time', 'class': 'form-control'}),

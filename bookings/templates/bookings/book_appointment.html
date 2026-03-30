@@ -48,17 +48,17 @@
         </div>
 
         <div class="row">
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Provision Date</label>
-                {{ form.date }}
-                <div class="error-text">{{ form.date.errors }}</div>
-            </div>
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Start Time</label>
-                {{ form.time }}
-                <div class="error-text">{{ form.time.errors }}</div>
-            </div>
-        </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Start Time</label>
+        {{ form.start_time }}
+        <div class="error-text">{{ form.start_time.errors }}</div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label">End Time</label>
+        {{ form.end_time }}
+        <div class="error-text">{{ form.end_time.errors }}</div>
+    </div>
+    </div>
 
         <button type="submit" class="btn btn-primary w-100 btn-provision">CONFIRM PROVISIONING</button>
     </form>
