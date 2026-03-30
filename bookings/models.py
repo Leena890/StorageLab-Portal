@@ -34,7 +34,8 @@ class Appointment(models.Model):
     date = models.DateField()
 
     # Main slot time plus start and end for duration
-    time = models.TimeField()
+    # Changed to null=True, blank=True so the button doesn't get stuck
+    time = models.TimeField(null=True, blank=True)
     start_time = models.TimeField(null=True, blank=True)
     end_time = models.TimeField(null=True, blank=True)
 

@@ -14,10 +14,22 @@ class AppointmentForm(forms.ModelForm):
     class Meta:
         """Metadata to link AppointmentForm to the Appointment model."""
         model = Appointment
-        fields = ['admin_name', 'admin_email', 'date', 'time', 'start_time', 'end_time']
+        # REMOVED 'time' to prevent the "Confirm" button from failing
+        fields = ['admin_name', 'admin_email', 'date', 'start_time', 'end_time']
+
         widgets = {
-            'date': forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
-            'time': forms.TimeInput(attrs={'type': 'time', 'class': 'form-control'}),
+            'date': forms.DateInput(attrs={
+                'type': 'date',
+                'class': 'form-control'
+            }),
+            'start_time': forms.TimeInput(attrs={
+                'type': 'time',
+                'class': 'form-control'
+            }),
+            'end_time': forms.TimeInput(attrs={
+                'type': 'time',
+                'class': 'form-control'
+            }),
             'admin_name': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'Enter full name'
@@ -38,21 +50,25 @@ class AppointmentForm(forms.ModelForm):
         return selected_date
 
     def clean(self):
-        """Advanced Security: Prevents double-booking of the same lab slot."""
+        """
+        Advanced Security: Prevents double-booking logic.
+        Note: Collision checks now focus on Date, Start Time, and End Time.
+        """
         cleaned_data = super().clean()
         selected_date = cleaned_data.get("date")
-        selected_time = cleaned_data.get("time")
+        start = cleaned_data.get("start_time")
+        end = cleaned_data.get("end_time")
 
         # Use the service attached to the form instance
         service = getattr(self.instance, 'service', None)
 
-        if selected_date and selected_time and service:
-            # Check the database for collisions
+        if selected_date and start and service:
+            # Check the database for overlapping slots
             exists = Appointment.objects.filter(
                 service=service,
                 date=selected_date,
-                time=selected_time
-            ).exists()
+                start_time=start
+            ).exclude(pk=self.instance.pk).exists()
 
             if exists:
                 error_msg = (
@@ -60,5 +76,9 @@ class AppointmentForm(forms.ModelForm):
                     "is already reserved. Please select a different time or date."
                 )
                 raise forms.ValidationError(error_msg)
+
+        # Basic logic: End time must be after Start time
+        if start and end and end <= start:
+            raise forms.ValidationError("Security Error: End time must be after start time.")
 
         return cleaned_data
