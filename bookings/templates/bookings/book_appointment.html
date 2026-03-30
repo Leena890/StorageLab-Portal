@@ -10,7 +10,6 @@
         .form-container { background-color: #1e1e1e; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 500px; border: 1px solid #333; }
         h2 { color: #007bff; font-weight: 700; margin-bottom: 20px; }
         .form-label { color: #b3b3b3; font-weight: 500; }
-        /* This styles the Django form inputs to match your theme */
         .form-control { background-color: #252525; border: 1px solid #444; color: white; }
         .form-control:focus { background-color: #2a2a2a; color: white; border-color: #007bff; box-shadow: none; }
         .btn-provision { background-color: #007bff; border: none; font-weight: 600; padding: 12px; margin-top: 20px; }
@@ -26,51 +25,67 @@
     <h2>Provision: {{ service.name }}</h2>
     <p class="text-muted mb-4">Architecture: {{ service.platform }} | Cost: {{ service.price }} Credits</p>
 
-    <form method="POST">
-    {% csrf_token %}
-
-    {% if form.non_field_errors %}
-        <div class="alert alert-danger">
+    {% if form.errors or form.non_field_errors %}
+        <div class="alert alert-danger py-2 small">
+            <strong>Validation Error:</strong> Please check the fields below.
             {{ form.non_field_errors }}
         </div>
     {% endif %}
 
-    <div class="mb-3">
-        <label class="form-label">Administrator Name</label>
-        {{ form.admin_name }}
-        <div class="error-text">{{ form.admin_name.errors }}</div>
-    </div>
+    <form method="POST" id="provisionForm">
+        {% csrf_token %}
 
-    <div class="mb-3">
-        <label class="form-label">Administrator Email</label>
-        {{ form.admin_email }}
-        <div class="error-text">{{ form.admin_email.errors }}</div>
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Provision Date</label>
-        {{ form.date }}
-        <div class="error-text">{{ form.date.errors }}</div>
-    </div>
-
-    <div class="row">
-        <div class="col-md-6 mb-3">
-            <label class="form-label">Start Time</label>
-            {{ form.start_time }}
-            <div class="error-text">{{ form.start_time.errors }}</div>
+        <div style="display:none;">
+            {{ form.time }}
         </div>
-        <div class="col-md-6 mb-3">
-            <label class="form-label">End Time</label>
-            {{ form.end_time }}
-            <div class="error-text">{{ form.end_time.errors }}</div>
-        </div>
-    </div>
 
-    <button type="submit" class="btn btn-primary w-100 btn-provision">CONFIRM PROVISIONING</button>
-</form>
+        <div class="mb-3">
+            <label class="form-label">Administrator Name</label>
+            {{ form.admin_name }}
+            <div class="error-text">{{ form.admin_name.errors }}</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Administrator Email</label>
+            {{ form.admin_email }}
+            <div class="error-text">{{ form.admin_email.errors }}</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Provision Date</label>
+            {{ form.date }}
+            <div class="error-text">{{ form.date.errors }}</div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Start Time</label>
+                {{ form.start_time }}
+                <div class="error-text">{{ form.start_time.errors }}</div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">End Time</label>
+                {{ form.end_time }}
+                <div class="error-text">{{ form.end_time.errors }}</div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 btn-provision">CONFIRM PROVISIONING</button>
+    </form>
 
     <a href="{% url 'home' %}" class="back-link">← Cancel and Exit</a>
 </div>
+
+<script>
+    const form = document.getElementById('provisionForm');
+    form.addEventListener('submit', function() {
+        const startTime = document.querySelector('input[name="start_time"]').value;
+        const hiddenTime = document.querySelector('input[name="time"]');
+        if (startTime) {
+            hiddenTime.value = startTime;
+        }
+    });
+</script>
 
 </body>
 </html>
