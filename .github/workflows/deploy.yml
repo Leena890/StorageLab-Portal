@@ -27,6 +27,11 @@ jobs:
           pip install bandit
           bandit -r . --exclude ./env,./migrations,./bookings/test_logic.py -f txt || true
 
+      - name: Run Pylint
+        run: |
+          pip install pylint pylint-django
+          pylint **/*.py --ignore=env --load-plugins pylint_django --fail-under=5
+
       - name: Remove non-UTF-8 files
         run: |
           find . -type f ! -path './.git/*' ! -path './env/*' | while read f; do
