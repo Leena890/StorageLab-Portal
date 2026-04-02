@@ -30,6 +30,16 @@ jobs:
         run: |
           bandit -r . --exclude ./env,./migrations -f txt
 
+      - name: Run Pytest
+        run: |
+          pip install pytest-django
+          pytest
+        env:
+          # This tells Django to use a fake database for testing
+          DATABASE_URL:sqlite:///:memory:
+          # This ensures it uses your specific settings file
+          DJANGO_SETTINGS_MODULE: Storagelab_portal.settings
+
       - name: Remove non-UTF-8 files
         run: |
           find . -type f ! -path './.git/*' ! -path './env/*' | while read f; do
