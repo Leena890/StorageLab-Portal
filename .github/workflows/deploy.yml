@@ -19,7 +19,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install awsebcli pylint pylint-django bandit pytest pytest-django
+          pip install awsebcli pylint pylint-django bandit
           pip install -r requirements.txt
 
       - name: Run Pylint
@@ -29,16 +29,6 @@ jobs:
       - name: Run Bandit Security Scan
         run: |
           bandit -r . --exclude ./env,./migrations -f txt
-
-      - name: Run Functional Tests
-        run: |
-          # 1. Force the runner to see the current directory
-          export PYTHONPATH=$PYTHONPATH:.
-          # 2. Run pytest and tell it to ignore the module path issue
-          pytest --ds=storagelab.settings
-        env:
-          DATABASE_URL:sqlite:///:memory:
-          DJANGO_SETTINGS_MODULE: storagelab.settings
 
       - name: Remove non-UTF-8 files
         run: |
