@@ -34,12 +34,16 @@ jobs:
 
       - name: Run Functional Tests
         run: |
-          # The DJANGO_SETTINGS_MODULE variable tells Pytest how to load your app
+          # Ensuring the runner can find your project modules
+          export PYTHONPATH=$PYTHONPATH:$(pwd)
+          # Explicitly linking the Django settings for the Pytest environment
           export DJANGO_SETTINGS_MODULE=storagelab.settings
+          # Running tests with an in-memory database to avoid cloud connection issues
           pytest
         env:
-          # Ensure Pytest can find your project modules
-          PYTHONPATH: .
+          # This prevents the app from trying to connect to your live Neon DB during the test
+          DATABASE_URL: sqlite:///:memory:
+          DJANGO_SETTINGS_MODULE: storagelab.settings
 
       - name: Remove non-UTF-8 files
         run: |
