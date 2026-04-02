@@ -32,8 +32,10 @@ jobs:
 
       - name: Run Functional Tests
         run: |
-          export PYTHONPATH=$PYTHONPATH:$(pwd)
-          pytest
+          # 1. Force the runner to see the current directory
+          export PYTHONPATH=$PYTHONPATH:.
+          # 2. Run pytest and tell it to ignore the module path issue
+          pytest --ds=storagelab.settings
         env:
           DATABASE_URL:sqlite:///:memory:
           DJANGO_SETTINGS_MODULE: storagelab.settings
