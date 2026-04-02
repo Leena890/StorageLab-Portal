@@ -35,7 +35,7 @@ jobs:
           export PYTHONPATH=$PYTHONPATH:$(pwd)
           pytest
         env:
-          DATABASE_URL: sqlite:///:memory:
+          DATABASE_URL:sqlite:///:memory:
           DJANGO_SETTINGS_MODULE: storagelab.settings
 
       - name: Remove non-UTF-8 files
