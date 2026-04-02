@@ -85,4 +85,4 @@ class AppointmentForm(forms.ModelForm):
             raise forms.ValidationError("Security Error: End time must be after start time.")
 
         return cleaned_data
-    
+
