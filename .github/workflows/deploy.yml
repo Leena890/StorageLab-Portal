@@ -34,8 +34,12 @@ jobs:
 
       - name: Run Functional Tests
         run: |
-          # Validates booking logic and prevents slot collisions before deployment [cite: 64]
+          # The DJANGO_SETTINGS_MODULE variable tells Pytest how to load your app
+          export DJANGO_SETTINGS_MODULE=storagelab.settings
           pytest
+        env:
+          # Ensure Pytest can find your project modules
+          PYTHONPATH: .
 
       - name: Remove non-UTF-8 files
         run: |
