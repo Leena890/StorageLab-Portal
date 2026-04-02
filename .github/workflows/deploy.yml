@@ -15,7 +15,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          [cite_start]python-version: '3.9' # Matches your report's fix for EOL Python 3.7 [cite: 242]
+          python-version: '3.9'
 
       - name: Install dependencies
         run: |
@@ -24,22 +24,22 @@ jobs:
 
       - name: Run Pylint
         run: |
-          # Enforces coding standards and resolves Django-specific false positives [cite: 243]
+          # Integrated security testing into the development pipeline [cite: 75]
           pylint bookings/ --ignore=migrations,env --load-plugins pylint_django --disable=C0114,C0115,C0103,E1101 --fail-under=9
 
       - name: Run Bandit Security Scan
         run: |
-          # Mandatory quality gate: identifies hardcoded keys and insecure code [cite: 140, 172]
+          # Mandatory quality gate: scans for hardcoded keys and insecure code [cite: 63, 130]
           bandit -r . --exclude ./env,./migrations -f txt
 
       - name: Run Functional Tests
         run: |
-          # Validates booking logic and prevents slot collisions [cite: 64, 142]
+          # Validates booking logic and prevents slot collisions before deployment [cite: 64]
           pytest
 
       - name: Remove non-UTF-8 files
         run: |
-          # Resolves Windows-to-Linux environmental compatibility issues [cite: 320, 333]
+          # Standardizing for Linux-based EC2 instances [cite: 320, 333]
           find . -type f ! -path './.git/*' ! -path './env/*' | while read f; do
             python3 -c "open('$f','r',encoding='utf-8').read()" 2>/dev/null || rm -f "$f"
           done
@@ -53,4 +53,3 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
-
