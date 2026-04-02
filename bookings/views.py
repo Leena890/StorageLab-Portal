@@ -2,6 +2,8 @@
 Views for the StorageLab Booking Portal.
 Handles Authentication, Dashboard display, and CRUD operations for lab provisioning.
 """
+# pylint: disable=no-member
+
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -98,14 +100,12 @@ def book_appointment(request, service_id):
 
 @login_required
 def edit_booking(request, booking_id):
-    """Allows updating an existing lab provisioning (CRUD: Update) with RBAC."""
+    """CRUD: Update lab provisioning with RBAC checks[cite: 78, 314]."""
     booking = get_object_or_404(Appointment, id=booking_id)
 
-    is_owner = booking.user == request.user
-    is_admin = request.user.is_superuser
-
-    if not (is_owner or is_admin):
-        messages.error(request, "Security Alert: You do not have permission to edit this lab.")
+    # Security: Verify ownership or admin status before allowing edit
+    if not (booking.user == request.user or request.user.is_superuser):
+        messages.error(request, "Security Alert: Access Denied.")
         return redirect('booking_list')
 
     if request.method == "POST":
@@ -116,12 +116,15 @@ def edit_booking(request, booking_id):
                 messages.success(request, "Lab details updated successfully.")
                 return redirect('booking_list')
             except ValidationError as val_err:
-                # FIX: Passing 'e' instead of 'e.message' avoids the AttributeError
                 form.add_error(None, val_err)
     else:
+        # Pre-fills the form with existing data for the user to edit
         form = AppointmentForm(instance=booking)
 
-    return render(request, 'bookings/edit_booking.html', {'form': form, 'booking': booking})
+    return render(request, 'bookings/edit_booking.html', {
+        'form': form,
+        'booking': booking
+    })
 
 @login_required
 def delete_booking(request, booking_id):

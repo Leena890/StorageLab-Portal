@@ -2,6 +2,10 @@
 Security and Logic Tests for the StorageLab Booking Portal.
 Verifies Role-Based Access Control (RBAC) and Conflict Validation.
 """
+
+# pylint: disable=attribute-defined-outside-init
+# pylint: disable=no-member
+
 from django.core.exceptions import ValidationError
 from django.urls import reverse
 from django.contrib.auth.models import User

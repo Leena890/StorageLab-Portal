@@ -12,4 +12,3 @@ class BookingsConfig(AppConfig):
         admin.site.site_header = "Enterprise Storage Lab Portal"
         admin.site.site_title = "Lab Admin Console"
         admin.site.index_title = "Storage Infrastructure Management Dashboard"
-

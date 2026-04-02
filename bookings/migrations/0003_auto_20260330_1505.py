@@ -26,6 +26,8 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='appointment',
             name='user',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='appointments', to=settings.AUTH_USER_MODEL),
+            field=models.ForeignKey(blank=True, null=True,
+                                    on_delete=django.db.models.deletion.CASCADE,
+                                    related_name='appointments', to=settings.AUTH_USER_MODEL),
         ),
     ]

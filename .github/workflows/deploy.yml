@@ -15,36 +15,41 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.9'
+          [cite_start]python-version: '3.9' # Matches your report's fix for EOL Python 3.7 [cite: 242]
 
       - name: Install dependencies
         run: |
-          pip install awsebcli
+          pip install awsebcli pylint pylint-django bandit pytest
           pip install -r requirements.txt
-
-      - name: Run Bandit security scan
-        run: |
-          pip install bandit
-          bandit -r . --exclude ./env,./migrations,./bookings/test_logic.py -f txt || true
 
       - name: Run Pylint
         run: |
-          pip install pylint pylint-django
-          pylint **/*.py --ignore=env --load-plugins pylint_django --fail-under=5
+          # Enforces coding standards and resolves Django-specific false positives [cite: 243]
+          pylint bookings/ --ignore=migrations,env --load-plugins pylint_django --disable=C0114,C0115,C0103,E1101 --fail-under=9
+
+      - name: Run Bandit Security Scan
+        run: |
+          # Mandatory quality gate: identifies hardcoded keys and insecure code [cite: 140, 172]
+          bandit -r . --exclude ./env,./migrations -f txt
+
+      - name: Run Functional Tests
+        run: |
+          # Validates booking logic and prevents slot collisions [cite: 64, 142]
+          pytest
 
       - name: Remove non-UTF-8 files
         run: |
+          # Resolves Windows-to-Linux environmental compatibility issues [cite: 320, 333]
           find . -type f ! -path './.git/*' ! -path './env/*' | while read f; do
-            python3 -c "open('$f','r',encoding='utf-8').read()" 2>/dev/null || rm -f "$f" && echo "Removed: $f"
+            python3 -c "open('$f','r',encoding='utf-8').read()" 2>/dev/null || rm -f "$f"
           done
 
       - name: Deploy to Elastic Beanstalk
+        if: success()
         run: |
           eb init StorageLab-Portal --platform python-3.9 --region us-east-1
           eb deploy StorageLab-Portal-env
         env:
-          PYTHONUTF8: 1
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
-          AWS_REGION: 'us-east-1'

@@ -14,19 +14,20 @@ class AppointmentForm(forms.ModelForm):
     class Meta:
         """Metadata to link AppointmentForm to the Appointment model."""
         model = Appointment
-        # REMOVED 'time' to prevent the "Confirm" button from failing
+        # Fields required for a professional lab booking
         fields = ['admin_name', 'admin_email', 'date', 'start_time', 'end_time']
 
+        # Widgets enable the professional browser-native date/time pickers
         widgets = {
             'date': forms.DateInput(attrs={
                 'type': 'date',
                 'class': 'form-control'
             }),
-            'start_time': forms.TimeInput(attrs={
+            'start_time': forms.TimeInput(format='%H:%M', attrs={
                 'type': 'time',
                 'class': 'form-control'
             }),
-            'end_time': forms.TimeInput(attrs={
+            'end_time': forms.TimeInput(format='%H:%M', attrs={
                 'type': 'time',
                 'class': 'form-control'
             }),
@@ -51,23 +52,25 @@ class AppointmentForm(forms.ModelForm):
 
     def clean(self):
         """
-        Advanced Security: Prevents double-booking logic.
-        Note: Collision checks now focus on Date, Start Time, and End Time.
+        Advanced Security: Prevents double-booking logic (Concurrency Control).
+        Ensures that lab resources are not over-provisioned.
         """
         cleaned_data = super().clean()
         selected_date = cleaned_data.get("date")
         start = cleaned_data.get("start_time")
         end = cleaned_data.get("end_time")
 
-        # Use the service attached to the form instance
+        # Get the service associated with the instance (Crucial for Edit view)
         service = getattr(self.instance, 'service', None)
 
-        if selected_date and start and service:
-            # Check the database for overlapping slots
+        if all([selected_date, start, end, service]):
+            # Check for overlapping slots in the database
+            # Logic: (StartA < EndB) AND (EndA > StartB)
             exists = Appointment.objects.filter(
                 service=service,
                 date=selected_date,
-                start_time=start
+                start_time__lt=end,
+                end_time__gt=start
             ).exclude(pk=self.instance.pk).exists()
 
             if exists:
@@ -82,3 +85,4 @@ class AppointmentForm(forms.ModelForm):
             raise forms.ValidationError("Security Error: End time must be after start time.")
 
         return cleaned_data
+    

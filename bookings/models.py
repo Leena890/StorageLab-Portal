@@ -2,6 +2,8 @@
 Models for the StorageLab Booking Portal.
 Defines the structure for Storage Services and User Lab Appointments.
 """
+# pylint: disable=no-member
+
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
