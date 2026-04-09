@@ -1,14 +1,14 @@
 # Storage Lab portal Booking System
 
 ## Project Overview
-The Storage Lab Portal is Fig. 1 a DevOpsSec [1]
+The Storage Lab Portal is Fig. 1 a DevOpsSec
 and cloud-based web application built with Django and hosted on
-AWSElastic [2]. It gives users a central place to view available lab
+AWSElastic. It gives users a central place to view available lab
 infrastructure, make bookings, and manage their reservations.
 Administrators get access to a dedicated management panel
 where they can add new services, manage user accounts, and view
 or override bookings. The data is stored in a Neon PostgreSQL
-[3]database, which is an external cloud-hosted database that
+database, which is an external cloud-hosted database that
 keeps data intact even when the application server restarts. On
 the security and automation side, the application is deployed
 through a CI/CD pipeline built with GitHub Actions. Every time
@@ -18,7 +18,7 @@ testing. Only if both pass does the deployment to AWS proceed.
 This shift-left approach to security meant I was catching real
 vulnerabilities, like a hard coded Django SECRET KEY and
 missing CSRF tokens, during development rather than after
-going live
+going live.
 
 
 ## Architecture
